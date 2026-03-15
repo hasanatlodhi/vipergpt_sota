@@ -1,0 +1,90 @@
+# ==============================================================================
+# .gitignore — ViperGPT SOTA Implementation
+# ==============================================================================
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ── Virtual / Conda Environments ─────────────────────────────────────────────
+.env
+.venv
+env/
+venv/
+ENV/
+vipergpt/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.history/
+*.swp
+*.swo
+*~
+
+# ── Jupyter / IPython ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── Build / Distribution ─────────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# ── Logs / Coverage ──────────────────────────────────────────────────────────
+*.log
+*.err
+htmlcov/
+.coverage*
+.mypy_cache/
+.pytest_cache/
+
+# ── Secrets & API Keys ──────────────────────────────────────────────────────
+*.key
+api.key
+
+# ── Model Weights (large binaries — download via download_models.sh) ─────────
+*.pth
+*.pt
+*.onnx
+*.bin
+pretrained_models/
+base_models/inspyrenet/backbones/
+base_models/inspyrenet/modules/
+base_models/inspyrenet/optim/
+
+# ── Data / Media (users supply their own) ────────────────────────────────────
+data/images/
+data/videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.png
+*.jpg
+*.jpeg
+!data/queries.csv
+
+# ── Generated Outputs ────────────────────────────────────────────────────────
+results/
+yolo_outputs/
+verify_property_images/
+cache/
+outputs/
+wandb/
+
+# ── HTCondor Job Artifacts ───────────────────────────────────────────────────
+*.sub
+
+# ── Misc / Legacy ────────────────────────────────────────────────────────────
+LAVIS/
+MKT/
+RLIP/
+scratchwork/
+blip2_runner.py

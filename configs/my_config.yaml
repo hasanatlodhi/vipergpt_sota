@@ -1,0 +1,8 @@
+# For example:
+multiprocessing: False
+path_pretrained_models: './pretrained_models'
+dataset:
+    data_path: 'data'
+    input_type: 'image'
+smolvlm_half_precision: True  # Use fp16 for SmolVLM
+# Add more changes here, following the same format as base_config.yaml

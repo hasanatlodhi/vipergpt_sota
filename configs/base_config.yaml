@@ -1,0 +1,94 @@
+multiprocessing: False                              # Run the models and samples in parallel
+path_pretrained_models: './pretrained_models'       # Path to the pretrained models
+execute_code: True                                 # Execute the code after generating it. Only applies to main_batch
+
+dataset:                                            # Dataset configuration
+    dataset_name: 'MyDataset'                       # Dataset name
+    data_path: 'data'                               # Dataset path
+    split: ''                                       # Dataset split. If '', it assumes there is only one split
+    max_samples:                                    # Maximum number of samples to load
+    batch_size: 20                                  # Batch size
+    start_sample: 0                                 # Start sample index. Only used if max_samples is not None
+
+load_models:                                        # Which pretrained models to load
+    maskrcnn: False
+    clip: True
+    grounding_dino: True
+    owlvit: False
+    tcl: False
+    gpt3_qa: True
+    gpt3_general: True
+    depth: True
+    smolvlm: True
+    unichart: True
+    saliency: False
+    xvlm: False
+    codex: True
+    codellama: False
+    yolo_tracker: True                              # YOLO12 object tracking
+
+yolo_tracker:                                       # YOLO12 tracker configuration
+    model_path: 'yolo12l.pt'                        # Path to YOLO model weights
+    tracker_config: 'bytetrack.yaml'                # Tracker configuration (bytetrack or botsort)
+    conf_threshold: 0.25                            # Detection confidence threshold
+    iou_threshold: 0.45                             # IoU threshold for NMS
+
+detect_thresholds:                                  # Thresholds for the models that perform detection
+    grounding_dino: 0.5
+    maskrcnn: 0.8
+    owlvit: 0.1
+ratio_box_area_to_image_area: 0.0                   # Any detected patch under this size will not be returned
+crop_larger_margin: True                            # Increase size of crop by 10% to include more context
+
+verify_property:                                    # Parameters for verify_property
+    model: clip                                     # Model to use for verify_property
+    thresh_clip: 0.6
+    thresh_tcl: 0.25
+    thresh_xvlm: 0.6
+
+# Ensemble verification settings for multi-model consensus
+verify_ensemble:
+    enabled: False                                  # Enable multi-model verification/ensembling
+    # Object detection ensemble used by ImagePatch.find/exists
+    detection_models: [grounding_dino, yolo_tracker]  # Which detectors to combine
+    # Property verification ensemble used by ImagePatch.verify_property
+    property_models: [clip, smolvlm]                 # Which models to combine for attribute checks
+    # Decision strategy for both detection and property verification
+    # Options: majority | any | all | gpt4o
+    strategy: majority
+    # IoU threshold to merge boxes across detectors during ensembling
+    ensemble_iou: 0.5
+    # GPT model used when strategy=gpt4o (uses the existing gpt3_general backend wired to GPT-4o-mini)
+    gpt_model: gpt-4o-mini
+
+best_match_model: clip                              # Which model to use for best_[image, text]_match
+
+gpt3:                                               # GPT-3 configuration
+    n_votes: 1                                      # Number of tries to use for GPT-3. Use with temperature > 0
+    qa_prompt: ./prompts/gpt3/gpt3_qa.txt
+    guess_prompt: ./prompts/gpt3/gpt3_process_guess.txt
+    temperature: 0.                                 # Temperature for GPT-3. Almost deterministic if 0
+    model: text-davinci-003                         # See openai.Model.list() for available models
+
+codex:
+    temperature: 0.                                 # Temperature for Codex. (Almost) deterministic if 0
+    best_of: 1                                      # Number of tries to choose from. Use when temperature > 0
+    max_tokens: 512                                 # Maximum number of tokens to generate for Codex
+    prompt: ./prompts/chatapi.prompt                # Codex prompt file, which defines the API (supports both image and video)
+    model: gpt-4o-mini                            # Codex model to use. [code-davinci-002, gpt-3.5-turbo, gpt-4]. See openai.Model.list() for available models
+
+# Saving and loading parameters
+save: True                                          # Save the results to a file
+save_new_results: True                              # If False, overwrite the results file
+results_dir: ./results/                             # Directory to save the results
+use_cache: True                                     # Use cache for the models that support it (now, GPT-3)
+clear_cache: False                                  # Clear stored cache
+use_cached_codex: False                             # Use previously-computed Codex results
+cached_codex_path: ''                               # Path to the csv results file from which to load Codex results
+log_every: 20                                       # Log accuracy every n batches
+wandb: False                                        # Use Weights and Biases
+
+smolvlm_half_precision: True                        # Use fp16 (Faster but slightly less accurate) for SmolVLM if True
+
+use_fixed_code: False                               # Use a fixed code for all samples (do not generate with Codex)
+fixed_code_file: ./prompts/fixed_code/smolvlm.prompt  # Path to the fixed code file

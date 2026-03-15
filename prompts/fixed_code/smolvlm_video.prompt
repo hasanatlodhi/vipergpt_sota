@@ -1,0 +1,3 @@
+
+    video_segment = VideoSegment(video)
+    return video_segment.simple_query(question)
