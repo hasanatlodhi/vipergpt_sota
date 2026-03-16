@@ -1,6 +1,6 @@
 # ViperGPT SOTA — Enhanced Visual Reasoning System
 
-An extended version of [ViperGPT](https://github.com/mu-cai/ViperGPT) that adds adaptive tool selection, multi-model verification, multi-image reasoning, chart understanding, counterfactual reasoning, video temporal reasoning, and motion-aware tracking with optical flow. The system uses an LLM (GPT-4o-mini) to generate Python programs that orchestrate vision models (GroundingDINO, SmolVLM, CLIP, YOLO12, UniChart, RAFT) to answer natural-language queries about images and videos.
+An extended version of [ViperGPT](https://github.com/cvlab-columbia/viper) that adds adaptive tool selection, multi-model verification, multi-image reasoning, chart understanding, counterfactual reasoning, video temporal reasoning, and motion-aware tracking with optical flow. The system uses an LLM (GPT-4o-mini) to generate Python programs that orchestrate vision models (GroundingDINO, SmolVLM, CLIP, YOLO12, UniChart, RAFT) to answer natural-language queries about images and videos.
 
 ---
 
