@@ -4,6 +4,22 @@ An extended version of [ViperGPT](https://github.com/mu-cai/ViperGPT) that adds 
 
 ---
 
+## Demo
+
+<p align="center">
+  <a href="https://viper.cs.columbia.edu/static/videos/teaser_web.mp4">
+    <img src="https://viper.cs.columbia.edu/static/videos/teaser_web.png" width="800">
+  </a>
+</p>
+
+<p align="center">
+  ▶️ <b>Click the image above to watch the demo video</b>
+</p>
+
+
+
+---
+
 ## Table of Contents
 
 1. [Prerequisites](#prerequisites)
